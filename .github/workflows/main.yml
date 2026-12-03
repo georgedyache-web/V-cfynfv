@@ -1,4 +1,4 @@
-name: Build Flipper Zero FAP
+name: Build Dino Offline FAP
 
 on:
   push:
@@ -8,30 +8,27 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./dino_offline
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install uFBT and SDK
+      - name: Install uFBT and Flipper SDK
         run: |
           python -m pip install --upgrade pip
           pip install ufbt
           ufbt update
 
-      - name: Build FAP
+      - name: Build .fap file
         run: ufbt
 
-      - name: Upload FAP artifact
+      - name: Upload compiled .fap
         uses: actions/upload-artifact@v4
         with:
-          name: dino-game-fap
-          path: dino_offline/dist/*.fap
+          name: dino_offline
+          path: dist/dino_offline.fap
